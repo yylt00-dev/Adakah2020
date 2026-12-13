@@ -1,3 +1,7 @@
+/* ADAKAH - Redesain ala Nakama / Boba Pop
+   Palet: pink pop, kuning cerah, lavender awan, mint tropis.
+   Semua isi dan struktur tetap sama, hanya tampilan yang dibuat lebih berwarna. */
+
 /* Reset and Base Styles */
 * {
     margin: 0;
@@ -5,11 +9,28 @@
     box-sizing: border-box;
 }
 
+:root {
+    --ink: #2d1a4e;
+    --ink-soft: #4a3a6b;
+    --pink: #e91e63;
+    --pink-mid: #ff5da2;
+    --pink-soft: #ffe3f0;
+    --yellow: #ffd93d;
+    --lav: #8b5cf6;
+    --lav-soft: #efe7ff;
+    --mint: #0e9f6e;
+    --mint-soft: #d9f6e4;
+    --orange: #ff7a29;
+    --orange-soft: #ffe8d6;
+    --cream: #fff7e8;
+}
+
 body {
     font-family: 'Poppins', sans-serif;
     line-height: 1.6;
     color: #333;
     overflow-x: hidden;
+    background: var(--cream);
 }
 
 .container {
@@ -26,7 +47,8 @@ body {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
     z-index: 1000;
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 20px rgba(45, 26, 78, 0.12);
+    border-bottom: 3px solid var(--ink);
 }
 
 .navbar {
@@ -46,6 +68,7 @@ body {
     height: 50px;
     width: auto;
     border-radius: 50%;
+    border: 3px solid var(--pink);
 }
 
 .nav-menu {
@@ -56,24 +79,25 @@ body {
 
 .nav-link {
     text-decoration: none;
-    color: #333;
-    font-weight: 500;
+    color: var(--ink);
+    font-weight: 600;
     transition: color 0.3s ease;
     position: relative;
 }
 
 .nav-link:hover {
-    color: #e91e63;
+    color: var(--pink);
 }
 
 .nav-link::after {
     content: '';
     position: absolute;
     width: 0;
-    height: 2px;
+    height: 3px;
     bottom: -5px;
     left: 0;
-    background-color: #e91e63;
+    background-color: var(--yellow);
+    border-radius: 3px;
     transition: width 0.3s ease;
 }
 
@@ -90,19 +114,112 @@ body {
 .bar {
     width: 25px;
     height: 3px;
-    background-color: #333;
+    background-color: var(--ink);
     margin: 3px 0;
     transition: 0.3s;
+    border-radius: 3px;
 }
 
-/* Hero Section */
+/* Hero Section - Boba Pop pink */
 .hero {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--pink-soft);
+    background-image:
+        radial-gradient(rgba(233, 30, 99, 0.14) 3px, transparent 3.5px),
+        radial-gradient(rgba(139, 92, 246, 0.12) 3px, transparent 3.5px),
+        linear-gradient(180deg, #ffd6ea 0%, #ffeef7 60%, #fff7e8 100%);
+    background-size: 30px 30px, 46px 46px, 100% 100%;
+    background-position: 0 0, 15px 22px, 0 0;
+    color: var(--ink);
     padding-top: 80px;
+}
+
+.hero-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.deco-star {
+    position: absolute;
+    fill: var(--yellow);
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    animation: floaty 3s ease-in-out infinite alternate;
+}
+
+.star-1 {
+    width: 54px;
+    top: 16%;
+    left: 6%;
+    transform: rotate(-12deg);
+}
+
+.star-2 {
+    width: 34px;
+    top: 24%;
+    right: 8%;
+    animation-delay: 0.6s;
+}
+
+.star-3 {
+    width: 28px;
+    bottom: 22%;
+    left: 12%;
+    fill: var(--pink-mid);
+    animation-delay: 1.1s;
+}
+
+.star-4 {
+    width: 44px;
+    bottom: 14%;
+    right: 5%;
+    fill: var(--lav);
+    animation-delay: 1.6s;
+}
+
+.deco-dot {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+}
+
+.dot-1 {
+    width: 22px;
+    height: 22px;
+    background: var(--yellow);
+    top: 64%;
+    left: 4%;
+}
+
+.dot-2 {
+    width: 16px;
+    height: 16px;
+    background: var(--pink-mid);
+    top: 12%;
+    right: 22%;
+}
+
+.dot-3 {
+    width: 18px;
+    height: 18px;
+    background: #7dd8a8;
+    bottom: 30%;
+    right: 14%;
+}
+
+@keyframes floaty {
+    from {
+        transform: translateY(0) rotate(-6deg);
+    }
+    to {
+        transform: translateY(-12px) rotate(6deg);
+    }
 }
 
 .hero-container {
@@ -113,30 +230,34 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
     align-items: center;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-title {
-    font-size: 4rem;
+    font-family: 'Fredoka', 'Poppins', sans-serif;
+    font-size: clamp(3rem, 9vw, 4.8rem);
     font-weight: 700;
-    margin-bottom: 1rem;
-    background: linear-gradient(45deg, #ff6b6b, #ffd93d);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    line-height: 1;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+    text-shadow: 5px 5px 0 var(--yellow);
+    letter-spacing: 0.02em;
 }
 
 .hero-slogan {
-    font-size: 1.5rem;
-    color: #ffd93d;
+    font-family: 'Fredoka', 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    color: var(--pink);
     margin-bottom: 1.5rem;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .hero-description {
     font-size: 1.1rem;
     margin-bottom: 2rem;
     line-height: 1.8;
-    opacity: 0.9;
+    color: var(--ink-soft);
 }
 
 .hero-buttons {
@@ -146,36 +267,39 @@ body {
 }
 
 .btn {
-    padding: 12px 30px;
-    border: none;
+    padding: 14px 32px;
+    border: 3px solid var(--ink);
     border-radius: 50px;
     text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
+    font-weight: 700;
+    transition: all 0.2s ease;
     display: inline-block;
     cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
 }
 
 .btn-primary {
-    background: linear-gradient(45deg, #e91e63, #ff6b6b);
+    background: linear-gradient(45deg, var(--pink-mid), var(--pink));
     color: white;
-}
-
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(233, 30, 99, 0.3);
 }
 
 .btn-secondary {
-    background: transparent;
-    color: white;
-    border: 2px solid white;
+    background: white;
+    color: var(--ink);
 }
 
 .btn-secondary:hover {
-    background: white;
-    color: #333;
-    transform: translateY(-2px);
+    background: var(--yellow);
 }
 
 .hero-image {
@@ -185,13 +309,23 @@ body {
 .hero-img {
     width: 100%;
     max-width: 500px;
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 6px solid white;
+    border-radius: 28px;
+    box-shadow: 12px 12px 0 var(--yellow);
+    transform: rotate(1.5deg);
     transition: transform 0.3s ease;
 }
 
 .hero-img:hover {
-    transform: scale(1.05);
+    transform: rotate(0deg) scale(1.02);
+}
+
+/* Checker strip ala Boba Pop */
+.checker-strip {
+    height: 26px;
+    background: repeating-conic-gradient(var(--lav) 0% 25%, #ffffff 0% 50%) 0 0 / 28px 28px;
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
 }
 
 /* Section Styles */
@@ -201,23 +335,38 @@ body {
 }
 
 .section-title {
-    font-size: 2.5rem;
+    font-family: 'Fredoka', 'Poppins', sans-serif;
+    font-size: 2.6rem;
     font-weight: 700;
-    margin-bottom: 1rem;
-    color: #333;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+    display: inline-block;
+    background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 94%, transparent 94%);
+    padding: 0 0.4rem;
 }
 
 .section-subtitle {
     font-size: 1.1rem;
-    color: #666;
+    color: var(--ink-soft);
     max-width: 600px;
     margin: 0 auto;
+    display: inline-block;
+    background: white;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.4rem 1.2rem;
+    box-shadow: 3px 3px 0 var(--ink);
 }
 
-/* About Section */
+/* About Section - Taro Cloud lavender */
 .about {
     padding: 5rem 0;
-    background: #f8f9fa;
+    background-color: var(--lav-soft);
+    background-image:
+        radial-gradient(ellipse 240px 90px at 10% 16%, rgba(255, 255, 255, 0.95), transparent 70%),
+        radial-gradient(ellipse 280px 110px at 90% 80%, rgba(255, 255, 255, 0.9), transparent 70%),
+        radial-gradient(ellipse 200px 80px at 85% 12%, rgba(255, 255, 255, 0.8), transparent 70%),
+        linear-gradient(180deg, #efe7ff, #f6f1ff);
 }
 
 .about-content {
@@ -231,19 +380,23 @@ body {
     font-size: 1.1rem;
     margin-bottom: 1.5rem;
     line-height: 1.8;
-    color: #555;
+    color: var(--ink-soft);
 }
 
 .about-img {
     width: 100%;
-    border-radius: 15px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border: 6px solid white;
+    border-radius: 24px;
+    box-shadow: 10px 10px 0 var(--lav);
+    transform: rotate(-1.5deg);
 }
 
-/* Best Seller Section */
+/* Best Seller Section - kartu rasa warna-warni */
 .bestseller {
     padding: 5rem 0;
-    background: white;
+    background-color: var(--cream);
+    background-image: radial-gradient(rgba(255, 122, 41, 0.1) 3px, transparent 3.5px);
+    background-size: 34px 34px;
 }
 
 .bestseller-grid {
@@ -253,24 +406,35 @@ body {
 }
 
 .bestseller-card {
-    background: white;
     padding: 2rem;
-    border-radius: 15px;
+    border: 3px solid var(--ink);
+    border-radius: 24px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid #f0f0f0;
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .bestseller-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--ink);
+}
+
+.flavor-oreo {
+    background: #f3e8ff;
+}
+
+.flavor-bagget {
+    background: #fff3c4;
+}
+
+.flavor-mie {
+    background: #ffe3d6;
 }
 
 .card-icon {
-    width: 80px;
-    height: 80px;
-    background: linear-gradient(45deg, #e91e63, #ff6b6b);
+    width: 84px;
+    height: 84px;
+    border: 3px solid var(--ink);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -278,35 +442,62 @@ body {
     margin: 0 auto 1.5rem;
     color: white;
     font-size: 2rem;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.flavor-oreo .card-icon {
+    background: linear-gradient(45deg, #a78bfa, var(--pink-mid));
+}
+
+.flavor-bagget .card-icon {
+    background: linear-gradient(45deg, #ffd93d, var(--orange));
+}
+
+.flavor-mie .card-icon {
+    background: linear-gradient(45deg, #ff6b6b, #ff3d2e);
 }
 
 .card-title {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: 'Fredoka', 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
     margin-bottom: 1rem;
-    color: #333;
+    color: var(--ink);
 }
 
 .card-description {
-    color: #666;
+    color: var(--ink-soft);
     line-height: 1.6;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
 }
 
 .card-category {
     display: inline-block;
-    background: linear-gradient(45deg, #e91e63, #ff6b6b);
     color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
+    padding: 0.5rem 1.1rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.flavor-oreo .card-category {
+    background: linear-gradient(45deg, #a78bfa, var(--lav));
+}
+
+.flavor-bagget .card-category {
+    background: linear-gradient(45deg, #ffb020, var(--orange));
+}
+
+.flavor-mie .card-category {
+    background: linear-gradient(45deg, #ff6b6b, #ff3d2e);
 }
 
 /* Menu Section */
 .menu {
     padding: 5rem 0;
-    background: #f8f9fa;
+    background: white;
 }
 
 .menu-tabs {
@@ -319,21 +510,40 @@ body {
 
 .tab-btn {
     padding: 12px 30px;
-    border: none;
     background: white;
-    color: #666;
+    color: var(--ink);
+    border: 3px solid var(--ink);
     border-radius: 50px;
     cursor: pointer;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    border: 2px solid #e0e0e0;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease;
+    box-shadow: 3px 3px 0 var(--ink);
 }
 
-.tab-btn.active,
 .tab-btn:hover {
-    background: linear-gradient(45deg, #e91e63, #ff6b6b);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.tab-btn[data-tab="minuman"].active {
+    background: linear-gradient(45deg, var(--pink-mid), var(--pink));
     color: white;
-    border-color: transparent;
+}
+
+.tab-btn[data-tab="makanan"].active {
+    background: linear-gradient(45deg, #ff9a3d, #ff6b35);
+    color: white;
+}
+
+.tab-btn[data-tab="cemilan-bakaran"].active {
+    background: linear-gradient(45deg, #ffb020, #f59e0b);
+    color: white;
+}
+
+.tab-btn[data-tab="cemilan-manis"].active {
+    background: linear-gradient(45deg, #a78bfa, var(--lav));
+    color: white;
 }
 
 .tab-content {
@@ -346,20 +556,23 @@ body {
 
 .menu-category-img {
     width: 100%;
-    max-width: 600px; /* Atur lebar maksimum gambar kategori */
+    max-width: 600px;
     height: auto;
-    border-radius: 15px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    margin: 0 auto 2rem; /* Pusatkan gambar dan beri jarak bawah */
-    display: block; /* Pastikan gambar menjadi block element untuk margin auto */
+    border: 5px solid white;
+    outline: 3px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--yellow);
+    margin: 0 auto 2rem;
+    display: block;
 }
 
 .menu-category-title {
+    font-family: 'Fredoka', 'Poppins', sans-serif;
     font-size: 2rem;
-    font-weight: 600;
+    font-weight: 700;
     text-align: center;
     margin-bottom: 2rem;
-    color: #333;
+    color: var(--ink);
 }
 
 .menu-items {
@@ -372,32 +585,36 @@ body {
 .menu-item {
     background: white;
     padding: 1.5rem;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease;
+    border: 2px solid #eadcff;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 #efe7ff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .menu-item:hover {
     transform: translateY(-3px);
+    box-shadow: 6px 6px 0 #e3d4ff;
 }
 
 .menu-item h4 {
     font-size: 1.3rem;
     font-weight: 600;
     margin-bottom: 0.5rem;
-    color: #333;
+    color: var(--ink);
     display: flex;
     align-items: center;
     gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .bestseller-badge {
-    background: linear-gradient(45deg, #e91e63, #ff6b6b);
+    background: linear-gradient(45deg, var(--pink-mid), var(--pink));
     color: white;
     padding: 0.3rem 0.8rem;
-    border-radius: 15px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
     font-size: 0.8rem;
-    font-weight: 500;
+    font-weight: 700;
 }
 
 .menu-item p {
@@ -405,10 +622,14 @@ body {
     line-height: 1.6;
 }
 
-/* Location Section */
+/* Location Section - Tropical Splash mint */
 .location {
     padding: 5rem 0;
-    background: white;
+    background-color: var(--mint-soft);
+    background-image:
+        radial-gradient(ellipse 260px 110px at 8% 20%, rgba(255, 255, 255, 0.85), transparent 70%),
+        radial-gradient(ellipse 240px 100px at 92% 75%, rgba(255, 255, 255, 0.8), transparent 70%),
+        linear-gradient(180deg, #d9f6e4, #eafaf0);
 }
 
 .location-grid {
@@ -418,17 +639,33 @@ body {
 }
 
 .location-card {
-    background: #f8f9fa;
+    background: white;
     padding: 2rem;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 3px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.location-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--ink);
+}
+
+.loc-cafe {
+    border-top: 12px solid var(--pink);
+}
+
+.loc-outlet {
+    border-top: 12px solid var(--orange);
 }
 
 .location-title {
+    font-family: 'Fredoka', 'Poppins', sans-serif;
     font-size: 1.8rem;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 1.5rem;
-    color: #333;
+    color: var(--ink);
     text-align: center;
 }
 
@@ -444,28 +681,55 @@ body {
     gap: 1rem;
 }
 
-.info-item i {
-    color: #e91e63;
+.loc-cafe .info-item i {
+    color: var(--pink);
     font-size: 1.2rem;
     margin-top: 0.2rem;
     min-width: 20px;
 }
 
-.info-item p,
-.info-item a {
+.loc-outlet .info-item i {
+    color: var(--orange);
+    font-size: 1.2rem;
+    margin-top: 0.2rem;
+    min-width: 20px;
+}
+
+.info-item p {
     color: #555;
     line-height: 1.6;
+}
+
+.info-item a {
+    color: var(--ink);
+    line-height: 1.6;
     text-decoration: none;
+    font-weight: 600;
+}
+
+.info-item a[href*="wa.me"] {
+    display: inline-block;
+    background: #25d366;
+    color: white;
+    padding: 0.35rem 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 2px 2px 0 var(--ink);
 }
 
 .info-item a:hover {
-    color: #e91e63;
+    color: var(--pink);
+}
+
+.info-item a[href*="wa.me"]:hover {
+    color: white;
+    background: #1eb856;
 }
 
 /* Gallery Section */
 .gallery {
     padding: 5rem 0;
-    background: #f8f9fa;
+    background: #f3efff;
 }
 
 .gallery-grid {
@@ -476,20 +740,23 @@ body {
 
 .gallery-item {
     position: relative;
-    border-radius: 15px;
+    border: 4px solid white;
+    outline: 3px solid var(--ink);
+    border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 8px 8px 0 var(--lav);
     transition: transform 0.3s ease;
 }
 
 .gallery-item:hover {
-    transform: scale(1.05);
+    transform: scale(1.03) rotate(-0.5deg);
 }
 
 .gallery-item img {
     width: 100%;
     height: 300px;
     object-fit: cover;
+    display: block;
 }
 
 .gallery-overlay {
@@ -497,7 +764,7 @@ body {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    background: linear-gradient(transparent, rgba(45, 26, 78, 0.9));
     color: white;
     padding: 2rem;
     transform: translateY(100%);
@@ -509,15 +776,22 @@ body {
 }
 
 .gallery-overlay h4 {
+    font-family: 'Fredoka', 'Poppins', sans-serif;
     font-size: 1.3rem;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 0.5rem;
 }
 
 /* Social Section */
 .social {
     padding: 5rem 0;
-    background: white;
+    background: linear-gradient(90deg, var(--pink-mid), var(--lav) 55%, var(--orange));
+}
+
+.social .section-title {
+    color: white;
+    background: linear-gradient(transparent 62%, rgba(255, 217, 61, 0.9) 62%, rgba(255, 217, 61, 0.9) 94%, transparent 94%);
+    text-shadow: 3px 3px 0 rgba(45, 26, 78, 0.35);
 }
 
 .social-links {
@@ -532,15 +806,18 @@ body {
     align-items: center;
     gap: 1rem;
     padding: 1rem 2rem;
+    border: 3px solid var(--ink);
     border-radius: 50px;
     text-decoration: none;
     color: white;
-    font-weight: 500;
-    transition: transform 0.3s ease;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 4px 4px 0 rgba(45, 26, 78, 0.9);
 }
 
 .social-link:hover {
-    transform: translateY(-3px);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(45, 26, 78, 0.9);
 }
 
 .social-link.instagram {
@@ -561,7 +838,7 @@ body {
 
 /* Footer */
 .footer {
-    background: #333;
+    background: var(--ink);
     color: white;
     padding: 3rem 0 1rem;
 }
@@ -574,41 +851,52 @@ body {
 }
 
 .footer-section h4 {
+    font-family: 'Fredoka', 'Poppins', sans-serif;
     font-size: 1.2rem;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 1rem;
-    color: #e91e63;
+    color: var(--pink-mid);
 }
 
 .footer-logo {
     height: 60px;
     width: auto;
     border-radius: 50%;
+    border: 3px solid var(--yellow);
     margin-bottom: 1rem;
 }
 
 .footer-slogan {
-    color: #ffd93d;
-    font-weight: 600;
+    color: var(--yellow);
+    font-weight: 700;
     margin-bottom: 1rem;
 }
 
 .footer-section p {
     line-height: 1.6;
-    color: #ccc;
+    color: #d9d2f0;
     margin-bottom: 0.5rem;
 }
 
+.footer-section a {
+    color: #d9d2f0;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    color: var(--yellow);
+}
+
 .footer-section i {
-    color: #e91e63;
+    color: var(--pink-mid);
     margin-right: 0.5rem;
 }
 
 .footer-bottom {
     text-align: center;
     padding-top: 2rem;
-    border-top: 1px solid #555;
-    color: #999;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    color: #b9aede;
 }
 
 /* Responsive Design */
@@ -628,6 +916,7 @@ body {
         transition: 0.3s;
         box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
         padding: 2rem 0;
+        border-bottom: 3px solid var(--ink);
     }
 
     .nav-menu.active {
@@ -642,6 +931,14 @@ body {
 
     .hero-title {
         font-size: 3rem;
+    }
+
+    .star-1 {
+        width: 38px;
+    }
+
+    .star-4 {
+        width: 30px;
     }
 
     .about-content {
@@ -701,6 +998,10 @@ body {
     .hero-container {
         padding: 0 15px;
     }
+
+    .btn {
+        box-shadow: 3px 3px 0 var(--ink);
+    }
 }
 
 /* Smooth Scrolling */
@@ -726,6 +1027,3 @@ html {
 .gallery-item {
     animation: fadeInUp 0.6s ease forwards;
 }
-
-
-
